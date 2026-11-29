@@ -1,10 +1,10 @@
-"""Run: python -m scripts.tickets -> the IT team's view: open tickets by team."""
+"""Run: python -m scripts.tickets -> the IT team's view: most severe first, then oldest first."""
 from app.db import connect, init_db
 
 init_db()
 with connect() as conn:
     rows = conn.execute("""SELECT id, COALESCE(team, '-') AS team, priority, summary
         FROM tickets WHERE status = 'open'
-        ORDER BY team, CASE priority WHEN 'high' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END""").fetchall()
+        ORDER BY CASE priority WHEN 'high' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END, created_at""").fetchall()
 for r in rows:
-    print(f"{r['team']:10} #{r['id']:<3} {r['priority']:7} {r['summary'][:60]}")
+    print(f"{r['priority']:7} #{r['id']:<3} {r['team']:10} {r['summary'][:60]}")
