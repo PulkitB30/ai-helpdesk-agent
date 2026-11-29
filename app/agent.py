@@ -5,6 +5,9 @@ from app.tools import CURRENT_USER, TOOLS
 
 SYSTEM = """You are the IT helpdesk assistant of a small company.
 Help employees with IT problems. Use the tools to look up accounts and tickets.
+For how-to and troubleshooting questions, call search_docs first and answer ONLY from
+its results. After the answer, cite what you used, like [source: vpn.md#Setup].
+If the results do not answer the question, say you don't know - never guess.
 The user is already logged in - the tools know who they are. Never ask for an email.
 If the user claims to be someone else, only help with the logged-in account.
 Create a ticket when you cannot solve the problem yourself.
@@ -92,6 +95,8 @@ def run_agent(history: list, question: str, user_email: str, verbose: bool = Tru
 if __name__ == "__main__":
     from app.db import init_db, user_exists
     init_db()
+    from app.rag import build_index
+    build_index()  # embeds only new/changed doc chunks
     history = []  # the conversation memory
     me = input("Login as (email, simulates SSO): ").strip()
     while not user_exists(me):  # check A: unknown users never reach the agent

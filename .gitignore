@@ -7,3 +7,4 @@ __pycache__/
 # local data created at runtime
 *.db
 chroma/
+.DS_Store

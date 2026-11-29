@@ -4,6 +4,7 @@ Each returns a dict, which we send back to the LLM as the tool result.
 SECURITY: the tools never take an email from the LLM. Who the user is comes
 from the login layer (CURRENT_USER), so "I am Ben" in chat cannot fool them."""
 from app.db import connect, user_exists
+from app.rag import search
 
 CURRENT_USER = {"email": None}  # set by login code (SSO in real life), never by the LLM
 
@@ -63,4 +64,13 @@ def reset_password() -> dict:
     return {"result": "Reset link sent to the user's registered email (simulated)."}
 
 
-TOOLS = [check_account_status, create_ticket, get_ticket_status, reset_password]
+def search_docs(query: str) -> dict:
+    """Search the company IT documentation (VPN, passwords, MFA, printers, Wi-Fi,
+    email, laptops, software). Use this for any how-to or troubleshooting question."""
+    if _me() is None:
+        return NOT_LOGGED_IN
+    hits = search(query)
+    return {"results": [{"source": h["id"], "text": h["text"]} for h in hits]}
+
+
+TOOLS = [search_docs, check_account_status, create_ticket, get_ticket_status, reset_password]
