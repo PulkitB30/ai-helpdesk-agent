@@ -30,6 +30,9 @@ def init_db() -> None:
                 summary TEXT, category TEXT, priority TEXT,
                 status TEXT DEFAULT 'open',
                 created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+            CREATE TABLE IF NOT EXISTS knowledge_gaps (
+                id INTEGER PRIMARY KEY AUTOINCREMENT, question TEXT,
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP);
         """)
         conn.executemany("INSERT OR IGNORE INTO users VALUES (?,?,?,?,?)", USERS)
 

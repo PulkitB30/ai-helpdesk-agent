@@ -73,4 +73,14 @@ def search_docs(query: str) -> dict:
     return {"results": [{"source": h["id"], "text": h["text"]} for h in hits]}
 
 
-TOOLS = [search_docs, check_account_status, create_ticket, get_ticket_status, reset_password]
+def log_knowledge_gap(question: str) -> dict:
+    """Record an IT question that search_docs could not answer, so IT can improve the docs.
+    Write the question generically: no names, emails or passwords."""
+    if _me() is None:
+        return NOT_LOGGED_IN
+    with connect() as conn:  # data minimization: we store the question, not who asked
+        conn.execute("INSERT INTO knowledge_gaps (question) VALUES (?)", (question,))
+    return {"result": "Logged for the IT team."}
+
+
+TOOLS = [log_knowledge_gap, search_docs, check_account_status, create_ticket, get_ticket_status, reset_password]
