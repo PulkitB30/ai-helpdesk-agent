@@ -40,7 +40,8 @@ def describe_result(name: str, result: dict) -> str:
     if "error" in result:
         return f"Sorry, that did not work: {result['error']}"
     if name == "create_ticket":
-        return f"Done! Your ticket #{result['ticket_id']} is created. IT will contact you."
+        return (f"Done! Ticket #{result['ticket_id']} is created and sent to the "
+                f"{result['team']} team.")
     if name == "reset_password":
         return "Done! Check your email for the reset link."
     return "Done."

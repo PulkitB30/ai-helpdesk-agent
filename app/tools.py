@@ -5,6 +5,7 @@ SECURITY: the tools never take an email from the LLM. Who the user is comes
 from the login layer (CURRENT_USER), so "I am Ben" in chat cannot fool them."""
 from app.db import connect, user_exists
 from app.rag import search
+from app.routing import route
 
 CURRENT_USER = {"email": None}  # set by login code (SSO in real life), never by the LLM
 
@@ -31,15 +32,18 @@ def check_account_status() -> dict:
 
 def create_ticket(summary: str, category: str, priority: str) -> dict:
     """Create a helpdesk ticket for the logged-in user.
-    category: account|network|hardware|software|other. priority: low|medium|high."""
+    category: account|network|hardware|software|other.
+    priority: high = user cannot work or security incident (phishing, lost laptop);
+    medium = work is slowed down; low = request or question, nothing broken."""
     if _me() is None:
         return NOT_LOGGED_IN
+    category, priority, team = route(category, priority)  # validate + pick team in code
     with connect() as conn:
         cur = conn.execute(
-            "INSERT INTO tickets (user_email, summary, category, priority) VALUES (?,?,?,?)",
-            (_me(), summary, category, priority),
+            "INSERT INTO tickets (user_email, summary, category, priority, team) VALUES (?,?,?,?,?)",
+            (_me(), summary, category, priority, team),
         )
-    return {"ticket_id": cur.lastrowid, "status": "open"}
+    return {"ticket_id": cur.lastrowid, "status": "open", "team": team}
 
 
 def get_ticket_status(ticket_id: int) -> dict:
@@ -47,7 +51,7 @@ def get_ticket_status(ticket_id: int) -> dict:
     if _me() is None:
         return NOT_LOGGED_IN
     with connect() as conn:
-        row = conn.execute("SELECT id, summary, category, priority, status, created_at "
+        row = conn.execute("SELECT id, summary, category, priority, team, status, created_at "
                            "FROM tickets WHERE id = ? AND user_email = ?",
                            (ticket_id, _me())).fetchone()
     return dict(row) if row else {"error": f"No ticket {ticket_id} found for you"}
