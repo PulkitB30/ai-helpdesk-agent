@@ -1,7 +1,8 @@
 """The agent loop: LLM decides -> our code runs the tool -> result goes back -> repeat.
 Run: python -m app.agent"""
 from app.llm import chat_step, model_message, tool_result_message, user_message
-from app.tools import CURRENT_USER, TOOLS
+from app.duplicates import find_duplicate
+from app.tools import CURRENT_USER, TOOLS, add_to_ticket
 
 SYSTEM = """You are the IT helpdesk assistant of a small company.
 Help employees with IT problems. Use the tools to look up accounts and tickets.
@@ -21,12 +22,17 @@ MAX_STEPS = 5  # safety limit, so the loop can never run forever
 # Human-in-the-loop: "write" tools change something, so the user must confirm first.
 # "Read" tools (check status, get ticket) run automatically.
 NEEDS_CONFIRMATION = {"create_ticket", "reset_password"}
-PENDING = {"call": None}  # the write action waiting for the user's yes/no
+PENDING = {"call": None, "duplicate": None}  # write action waiting for yes/no
 
 
-def describe_action(name: str, args: dict) -> str:
+def describe_action(name: str, args: dict, duplicate: dict | None = None) -> str:
     """Human-readable confirm question. A template, not the LLM: the text must match
     exactly what will be executed."""
+    if name == "create_ticket" and duplicate:
+        return (f"You already have open ticket #{duplicate['id']}: \"{duplicate['summary']}\"\n"
+                "Is this the same problem?\n"
+                f"  yes = I add your new message to ticket #{duplicate['id']}\n"
+                "  no  = I create a new ticket")
     if name == "create_ticket":
         return (f"I can create a ticket for you:\n  Problem: {args.get('summary')}\n"
                 f"  Category: {args.get('category')}, priority: {args.get('priority')}\n"
@@ -39,6 +45,8 @@ def describe_action(name: str, args: dict) -> str:
 def describe_result(name: str, result: dict) -> str:
     if "error" in result:
         return f"Sorry, that did not work: {result['error']}"
+    if result.get("merged"):
+        return f"Done! I added your message to ticket #{result['ticket_id']}. IT is on it."
     if name == "create_ticket":
         return (f"Done! Ticket #{result['ticket_id']} is created and sent to the "
                 f"{result['team']} team.")
@@ -50,8 +58,19 @@ def describe_result(name: str, result: dict) -> str:
 def handle_confirmation(history: list, answer: str) -> str | None:
     """If an action is waiting, run it on 'yes' or cancel it. Returns reply or None."""
     name, args = PENDING["call"]
-    PENDING["call"] = None
-    if answer.strip().lower() not in {"yes", "y", "ja", "ok"}:
+    duplicate = PENDING["duplicate"]
+    PENDING["call"] = PENDING["duplicate"] = None
+    yes = answer.strip().lower() in {"yes", "y", "ja", "ok"}
+    no = answer.strip().lower() in {"no", "n", "nein"}
+    if duplicate and (yes or no):  # yes = merge, no = new ticket anyway
+        if yes:
+            result = add_to_ticket(duplicate["id"], args["summary"])
+        else:
+            result = TOOLS_BY_NAME[name](**args)
+        reply = describe_result(name, result)
+        history += [user_message(answer), model_message(reply)]
+        return reply
+    if not yes:
         if answer.strip().lower() in {"no", "n", "nein"}:
             reply = "OK, cancelled. Nothing was changed."
             history += [user_message(answer), model_message(reply)]
@@ -81,6 +100,8 @@ def run_agent(history: list, question: str, user_email: str, verbose: bool = Tru
             func = TOOLS_BY_NAME.get(name)
             if name in NEEDS_CONFIRMATION and not PENDING["call"]:
                 PENDING["call"] = (name, args)  # hold it - do NOT run yet
+                if name == "create_ticket":  # same problem already open? -> ask user
+                    PENDING["duplicate"] = find_duplicate(user_email, args.get("summary", ""))
                 result = {"status": "waiting for user confirmation - not done yet"}
             else:
                 result = func(**args) if func else {"error": f"Unknown tool {name}"}
@@ -89,7 +110,7 @@ def run_agent(history: list, question: str, user_email: str, verbose: bool = Tru
             history.append(tool_result_message(name, result))
         if PENDING["call"]:
             name, args = PENDING["call"]
-            question = describe_action(name, args)
+            question = describe_action(name, args, PENDING["duplicate"])
             history.append(model_message(question))
             return question
     return "Sorry, I could not finish this request. Please contact IT directly."

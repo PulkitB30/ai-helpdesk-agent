@@ -87,4 +87,14 @@ def log_knowledge_gap(question: str) -> dict:
     return {"result": "Logged for the IT team."}
 
 
+def add_to_ticket(ticket_id: int, summary: str) -> dict:
+    """Merge a repeated report into an existing ticket (as a note).
+    NOT given to the LLM - only our code calls it, after the user said yes."""
+    with connect() as conn:
+        conn.execute("UPDATE tickets SET notes = COALESCE(notes, '') || ? "
+                     "WHERE id = ? AND user_email = ?",
+                     (f"Reported again: {summary}\n", ticket_id, _me()))
+    return {"ticket_id": ticket_id, "merged": True}
+
+
 TOOLS = [log_knowledge_gap, search_docs, check_account_status, create_ticket, get_ticket_status, reset_password]

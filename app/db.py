@@ -27,16 +27,18 @@ def init_db() -> None:
                 account_status TEXT, mfa_enabled INTEGER);
             CREATE TABLE IF NOT EXISTS tickets (
                 id INTEGER PRIMARY KEY AUTOINCREMENT, user_email TEXT,
-                summary TEXT, category TEXT, priority TEXT, team TEXT,
+                summary TEXT, category TEXT, priority TEXT, team TEXT, notes TEXT,
                 status TEXT DEFAULT 'open',
                 created_at TEXT DEFAULT CURRENT_TIMESTAMP);
             CREATE TABLE IF NOT EXISTS knowledge_gaps (
                 id INTEGER PRIMARY KEY AUTOINCREMENT, question TEXT,
                 created_at TEXT DEFAULT CURRENT_TIMESTAMP);
         """)
-        # small migration: older databases have no 'team' column yet
-        if "team" not in [c["name"] for c in conn.execute("PRAGMA table_info(tickets)")]:
-            conn.execute("ALTER TABLE tickets ADD COLUMN team TEXT")
+        # small migration: older databases miss the newer columns
+        columns = [c["name"] for c in conn.execute("PRAGMA table_info(tickets)")]
+        for col in ("team", "notes"):
+            if col not in columns:
+                conn.execute(f"ALTER TABLE tickets ADD COLUMN {col} TEXT")
         conn.executemany("INSERT OR IGNORE INTO users VALUES (?,?,?,?,?)", USERS)
 
 
