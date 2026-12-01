@@ -82,7 +82,9 @@ def handle_confirmation(history: list, answer: str) -> str | None:
     return reply
 
 
-def run_agent(history: list, question: str, user_email: str, verbose: bool = True) -> str:
+def run_agent(history: list, question: str, user_email: str, verbose: bool = True,
+              trace: list | None = None) -> str:
+    """trace: if a list is given, every tool call is appended as (name, args)."""
     CURRENT_USER["email"] = user_email  # identity comes from login, not from chat
     if PENDING["call"]:
         reply = handle_confirmation(history, question)
@@ -97,6 +99,8 @@ def run_agent(history: list, question: str, user_email: str, verbose: bool = Tru
         for name, args in tool_calls:
             if verbose:
                 print(f"  [tool] {name}({args})")
+            if trace is not None:
+                trace.append((name, args))
             func = TOOLS_BY_NAME.get(name)
             if name in NEEDS_CONFIRMATION and not PENDING["call"]:
                 PENDING["call"] = (name, args)  # hold it - do NOT run yet

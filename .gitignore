@@ -8,3 +8,4 @@ __pycache__/
 *.db
 chroma/
 .DS_Store
+evals/eval.db

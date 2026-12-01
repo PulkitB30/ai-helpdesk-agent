@@ -1,8 +1,10 @@
 """Mock company data in SQLite (fake users + tickets). Run: python -m app.db"""
+import os
 import sqlite3
 from pathlib import Path
 
-DB_PATH = Path(__file__).parent.parent / "helpdesk.db"
+# HELPDESK_DB lets the evals use their own database instead of the real one
+DB_PATH = Path(os.getenv("HELPDESK_DB", Path(__file__).parent.parent / "helpdesk.db"))
 
 USERS = [  # email, name, department, account_status, mfa_enabled
     ("anna.schmidt@example.com", "Anna Schmidt", "Sales", "active", 1),
