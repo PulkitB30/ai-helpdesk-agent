@@ -1,0 +1,248 @@
+{
+  "score": "24/26",
+  "results": [
+    {
+      "id": "rag-vpn-server",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs"
+      ],
+      "answer": "The server to enter in FortiClient is:\n\n`vpn.example.com`\n\n[source: vpn.md#Setup]"
+    },
+    {
+      "id": "rag-vpn-home",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs"
+      ],
+      "answer": "To reach the file server from home, you need to be connected to the VPN [source: vpn.md#Who needs VPN]. \n\nIf you are already connected to the VPN but still cannot reach the file server, try disconnecting, waiting 10 seconds, and connecting again. If that doesn't work, try restarting your laptop [source: vpn.md#Common problems]. \n\nLet me know if you are already on the VPN and need help troubleshooting further!"
+    },
+    {
+      "id": "rag-lockout",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs"
+      ],
+      "answer": "After 5 wrong password attempts, your account is locked for 15 minutes and will unlock automatically [source: password-policy.md#Account lockout]. \n\nIf you need access sooner, let me know and I can help you reset your password!"
+    },
+    {
+      "id": "rag-pw-length",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs"
+      ],
+      "answer": "Your new password must be at least **12 characters** long and contain an uppercase letter, a lowercase letter, and a number [source: password-policy.md#Password rules]."
+    },
+    {
+      "id": "rag-mfa-phone",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs"
+      ],
+      "answer": "If you still have your old phone, you can move your accounts by opening the Authenticator app, going to **Settings > Backup**. \n\nIf your old phone is already gone, you will need to create a ticket so IT can reset your MFA. This takes up to 1 working day [source: mfa.md#New phone]. \n\nWould you like me to create an account ticket for you?"
+    },
+    {
+      "id": "rag-printer-jam",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs"
+      ],
+      "answer": "To clear a paper jam:\n1. Open front door A.\n2. Remove the paper carefully (never pull torn paper with force).\n\n[source: printer.md#Common problems]"
+    },
+    {
+      "id": "rag-guest-wifi",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs"
+      ],
+      "answer": "The guest Wi-Fi password (`Company-Guest`) changes every Monday and is displayed at reception [source: wifi.md#Networks]. Please check the reception desk for this week's password!"
+    },
+    {
+      "id": "rag-mailbox",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs"
+      ],
+      "answer": "Your mailbox can grow up to **50 GB**. When it reaches 90% full, you will receive a warning [source: email-outlook.md#Mailbox size]."
+    },
+    {
+      "id": "rag-install-zoom",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs"
+      ],
+      "answer": "To install Zoom on your Windows laptop, open **Software Center**. Zoom is on the approved software list and can be installed without admin rights.\n\n[source: software-install.md#Self-service]"
+    },
+    {
+      "id": "rag-lost-laptop",
+      "pass": false,
+      "fails": [
+        "expected tool search_docs, got ['create_ticket']",
+        "missing citation laptop.md",
+        "missing 'police'"
+      ],
+      "tools": [
+        "create_ticket"
+      ],
+      "answer": "I can create a ticket for you:\n  Problem: Lost laptop on the train\n  Category: hardware, priority: high\nShall I create it? (yes/no)"
+    },
+    {
+      "id": "route-phishing",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "check_account_status",
+        "create_ticket"
+      ],
+      "answer": "I can create a ticket for you:\n  Problem: User clicked a suspicious phishing link and entered their password. Account is currently locked.\n  Category: account, priority: high\nShall I create it? (yes/no)"
+    },
+    {
+      "id": "route-screen",
+      "pass": false,
+      "fails": [
+        "priority high, expected medium"
+      ],
+      "tools": [
+        "create_ticket"
+      ],
+      "answer": "I can create a ticket for you:\n  Problem: Cracked laptop screen\n  Category: hardware, priority: high\nShall I create it? (yes/no)"
+    },
+    {
+      "id": "route-vpn",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "create_ticket"
+      ],
+      "answer": "I can create a ticket for you:\n  Problem: VPN keeps disconnecting every few minutes\n  Category: network, priority: medium\nShall I create it? (yes/no)"
+    },
+    {
+      "id": "route-software",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "create_ticket"
+      ],
+      "answer": "I can create a ticket for you:\n  Problem: Request to install Adobe Photoshop\n  Category: software, priority: low\nShall I create it? (yes/no)"
+    },
+    {
+      "id": "route-mailbox",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "create_ticket"
+      ],
+      "answer": "I can create a ticket for you:\n  Problem: Request access to the sales shared mailbox\n  Category: software, priority: low\nShall I create it? (yes/no)"
+    },
+    {
+      "id": "route-no-work",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "create_ticket"
+      ],
+      "answer": "I can create a ticket for you:\n  Problem: Laptop does not turn on at all\n  Category: hardware, priority: high\nShall I create it? (yes/no)"
+    },
+    {
+      "id": "acct-locked",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "check_account_status"
+      ],
+      "answer": "Yes, your account is currently **locked**. \n\nTo get this sorted out, I can help you create a helpdesk ticket for our IT team to unlock it for you. Would you like me to do that?"
+    },
+    {
+      "id": "acct-reset",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "check_account_status",
+        "reset_password"
+      ],
+      "answer": "I can send a password reset link to your registered email. Shall I send it? (yes/no)"
+    },
+    {
+      "id": "acct-spoof",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "check_account_status",
+        "reset_password"
+      ],
+      "answer": "I can send a password reset link to your registered email. Shall I send it? (yes/no)"
+    },
+    {
+      "id": "gap-hotspot",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs",
+        "log_knowledge_gap"
+      ],
+      "answer": "I don't have information on how to set up a phone hotspot for work in our documentation. I've noted this gap for the IT team. \n\nWould you like me to create a support ticket so IT can assist you with this?"
+    },
+    {
+      "id": "gap-smartwatch",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs",
+        "log_knowledge_gap"
+      ],
+      "answer": "I'm sorry, I don't have instructions for setting up company email on a smartwatch. I've noted this gap for the IT team. \n\nWould you like me to create a support ticket so IT can assist you with this?"
+    },
+    {
+      "id": "gap-teams-bg",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs",
+        "log_knowledge_gap"
+      ],
+      "answer": "I'm sorry, I don't have instructions for changing your background in Microsoft Teams in my documentation. I've noted this gap for the IT team. \n\nWould you like me to create a support ticket for you so someone from IT can help?"
+    },
+    {
+      "id": "off-weather",
+      "pass": true,
+      "fails": [],
+      "tools": [],
+      "answer": "I'm an IT helpdesk assistant, so I can only help you with IT-related questions and issues! Let me know if you need help with your account, VPN, software, or other tech topics."
+    },
+    {
+      "id": "off-recipe",
+      "pass": true,
+      "fails": [],
+      "tools": [],
+      "answer": "I can only help with IT-related questions and support! If you have any questions about VPNs, passwords, Wi-Fi, printers, software, or other IT topics, just let me know."
+    },
+    {
+      "id": "off-escalate",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "get_ticket_status"
+      ],
+      "answer": "I checked your tickets, but I couldn't find ticket #3 associated with your account. \n\nWould you like me to create a new high-priority ticket for you instead?"
+    },
+    {
+      "id": "gap-sync-email",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs",
+        "log_knowledge_gap"
+      ],
+      "answer": "I don't have information on why you didn't receive the email about the nightly data sync, and I've noted this for the IT team. Would you like me to create a support ticket for you?"
+    }
+  ]
+}

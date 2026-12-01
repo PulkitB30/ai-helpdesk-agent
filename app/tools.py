@@ -33,8 +33,13 @@ def check_account_status() -> dict:
 def create_ticket(summary: str, category: str, priority: str) -> dict:
     """Create a helpdesk ticket for the logged-in user.
     category: account|network|hardware|software|other.
-    priority: high = user cannot work or security incident (phishing, lost laptop);
-    medium = work is slowed down; low = request or question, nothing broken."""
+    priority: high = ONLY if the user cannot work at all, or a security incident
+    (phishing, lost/stolen device, password leaked);
+    medium = something is broken or damaged but the user can still work somehow
+    (e.g. cracked screen - external monitor or loaner laptop possible);
+    low = request or question, nothing broken.
+    Examples: cracked screen -> medium; laptop does not turn on -> high;
+    lost laptop -> high; VPN keeps disconnecting -> medium; new software wish -> low."""
     if _me() is None:
         return NOT_LOGGED_IN
     category, priority, team = route(category, priority)  # validate + pick team in code

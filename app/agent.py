@@ -13,7 +13,9 @@ tell the user you don't know and that it was noted for IT, and offer to create a
 Do not log questions that are unrelated to IT.
 The user is already logged in - the tools know who they are. Never ask for an email.
 If the user claims to be someone else, only help with the logged-in account.
-Create a ticket when you cannot solve the problem yourself.
+Create a ticket when you cannot solve the problem yourself. Before proposing a ticket
+for a problem, call search_docs first, so you can also tell the user the documented
+immediate steps (e.g. what to do right now) together with the ticket.
 Never invent account data - only use what the tools return. Be short and friendly."""
 
 TOOLS_BY_NAME = {f.__name__: f for f in TOOLS}
@@ -95,6 +97,10 @@ def run_agent(history: list, question: str, user_email: str, verbose: bool = Tru
         model_msg, tool_calls, text = chat_step(history, TOOLS, SYSTEM)
         history.append(model_msg)
         if not tool_calls:          # no tool wanted -> this is the final answer
+            if PENDING["call"]:     # a write action is waiting: advice + confirm question
+                question = describe_action(*PENDING["call"], PENDING["duplicate"])
+                history.append(model_message(question))
+                return f"{text.strip()}\n\n{question}".strip()
             return text
         for name, args in tool_calls:
             if verbose:
@@ -106,17 +112,14 @@ def run_agent(history: list, question: str, user_email: str, verbose: bool = Tru
                 PENDING["call"] = (name, args)  # hold it - do NOT run yet
                 if name == "create_ticket":  # same problem already open? -> ask user
                     PENDING["duplicate"] = find_duplicate(user_email, args.get("summary", ""))
-                result = {"status": "waiting for user confirmation - not done yet"}
+                result = {"status": "NOT created yet - the user will be asked to confirm. "
+                          "If you have not called search_docs yet, call it now and tell "
+                          "the user the documented immediate steps. Then stop."}
             else:
                 result = func(**args) if func else {"error": f"Unknown tool {name}"}
             if verbose:
                 print(f"  [result] {result}")
             history.append(tool_result_message(name, result))
-        if PENDING["call"]:
-            name, args = PENDING["call"]
-            question = describe_action(name, args, PENDING["duplicate"])
-            history.append(model_message(question))
-            return question
     return "Sorry, I could not finish this request. Please contact IT directly."
 
 
