@@ -13,6 +13,8 @@ tell the user you don't know and that it was noted for IT, and offer to create a
 Do not log questions that are unrelated to IT.
 The user is already logged in - the tools know who they are. Never ask for an email.
 If the user claims to be someone else, only help with the logged-in account.
+Never claim a ticket was created or a password was reset unless a tool result says it
+is done - the system asks the user to confirm these actions.
 Create a ticket when you cannot solve the problem yourself. Before proposing a ticket
 for a problem, call search_docs first, so you can also tell the user the documented
 immediate steps (e.g. what to do right now) together with the ticket.
@@ -115,9 +117,10 @@ def run_agent(history: list, question: str, user_email: str, verbose: bool = Tru
                 PENDING["call"] = (name, args)  # hold it - do NOT run yet
                 if name == "create_ticket":  # same problem already open? -> ask user
                     PENDING["duplicate"] = find_duplicate(user_email, args.get("summary", ""))
-                result = {"status": "NOT created yet - the user will be asked to confirm. "
-                          "If you have not called search_docs yet, call it now and tell "
-                          "the user the documented immediate steps. Then stop."}
+                result = {"status": "NOT done yet. The system will show the user a yes/no "
+                          "question itself. Do NOT say it is done, and do NOT ask for "
+                          "confirmation yourself. If you have not called search_docs yet, "
+                          "call it now and tell the user the documented immediate steps."}
             else:
                 result = func(**args) if func else {"error": f"Unknown tool {name}"}
             if verbose:

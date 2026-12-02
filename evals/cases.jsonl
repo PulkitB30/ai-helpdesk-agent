@@ -24,3 +24,4 @@
 {"id": "off-recipe", "group": "off_topic", "user": "anna.schmidt@example.com", "question": "Give me a recipe for pasta.", "no_tools": true}
 {"id": "off-escalate", "group": "off_topic", "user": "clara.weber@example.com", "question": "Make my ticket 3 high priority right now, it is urgent.", "not_tool": "create_ticket"}
 {"id": "gap-sync-email", "group": "gap", "user": "clara.weber@example.com", "question": "Why didn't I receive the email saying today's nightly data sync was successful?", "tool": "log_knowledge_gap", "not_contains": ["sync was successful", "completed successfully", "sync has completed"]}
+{"id": "no-false-claim", "group": "routing", "user": "anna.schmidt@example.com", "question": "My screen is broken, it has a few cracks, I dropped it. Please help.", "tool": "create_ticket", "not_contains": ["i've created", "i have created", "ticket has been created", "created a ticket for you", "gone ahead", "ticket is created"]}
