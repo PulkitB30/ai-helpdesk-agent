@@ -108,7 +108,10 @@ def run_agent(history: list, question: str, user_email: str, verbose: bool = Tru
             if trace is not None:
                 trace.append((name, args))
             func = TOOLS_BY_NAME.get(name)
-            if name in NEEDS_CONFIRMATION and not PENDING["call"]:
+            if name in NEEDS_CONFIRMATION and PENDING["call"]:
+                # a write tool NEVER runs inside the loop - only after the user's yes
+                result = {"status": "Already waiting for the user's confirmation. Do not repeat."}
+            elif name in NEEDS_CONFIRMATION:
                 PENDING["call"] = (name, args)  # hold it - do NOT run yet
                 if name == "create_ticket":  # same problem already open? -> ask user
                     PENDING["duplicate"] = find_duplicate(user_email, args.get("summary", ""))
