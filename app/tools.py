@@ -85,7 +85,8 @@ def search_docs(query: str) -> dict:
 
 
 def log_knowledge_gap(question: str) -> dict:
-    """Record an IT question that search_docs could not answer, so IT can improve the docs.
+    """Record an IT question when search_docs returned nothing relevant, so IT can improve
+    the docs. Do NOT use it if the docs give any next step for the problem.
     Write the question generically: no names, emails or passwords."""
     if _me() is None:
         return NOT_LOGGED_IN

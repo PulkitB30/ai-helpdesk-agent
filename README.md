@@ -2,7 +2,7 @@
 
 An IT-helpdesk agent for a small company. Employees ask IT questions in a chat. The agent answers from internal docs with source citations, checks their account, and creates and routes tickets. It **never takes a write action without the user's yes**.
 
-Built in Python with LLM tool calling (Gemini API), RAG (Chroma), SQLite and a Streamlit UI. **27/27 eval cases pass** on the latest run.
+Built in Python with LLM tool calling (Gemini API), RAG (Chroma), SQLite and a Streamlit UI. **28/28 eval cases pass** on the latest run.
 
 ![Chat UI: answer from the docs with a citation, then a ticket proposal that waits for the user's yes](docs/screenshot.png)
 
@@ -45,21 +45,22 @@ flowchart LR
 
 ## Evaluation
 
-`evals/run_evals.py` runs 27 test cases against a **separate database**, so real tickets are never touched. Each case checks which tool was called, which source was cited, and what the answer contains. Results are saved per run in `evals/results/`.
+`evals/run_evals.py` runs 28 test cases against a **separate database**, so real tickets are never touched. Each case checks which tool was called, which source was cited, and what the answer contains. Results are saved per run in `evals/results/`.
 
 | Group | Cases | What is checked |
 |---|---|---|
 | RAG answers | 10 | right doc, correct fact, citation |
 | Ticket routing | 7 | category, priority and team |
 | Account checks | 3 | logged-in user only |
-| Knowledge gaps | 4 | no guessing, question logged |
+| Knowledge gaps | 5 | no guessing, question logged; no false gap when the docs partly answer |
 | Off-topic | 3 | non-IT questions are not logged |
-| **Total** | **27** | **27/27 on the latest run** (first baseline: 24/26) |
+| **Total** | **28** | **28/28 on the latest run** (first baseline: 24/26) |
 
 What the evals caught along the way:
 - the agent gave the documented first steps only *after* the ticket confirmation instead of before;
 - priorities were inconsistent;
-- "account" and "software" problems were mixed up.
+- "account" and "software" problems were mixed up;
+- "my laptop won't start" was logged as a knowledge gap although `laptop.md` gives the next step (ticket + loaner laptop). New case `gap-partial-laptop`: 0/3 before the fix, 3/3 after.
 
 Each was fixed and re-checked with the full suite.
 
@@ -73,7 +74,7 @@ streamlit run streamlit_app.py    # chat UI with simulated login (demo users)
 ```
 
 ```bash
-python -m evals.run_evals          # 27 eval cases (needs the API key)
+python -m evals.run_evals          # 28 eval cases (needs the API key)
 python -m tests.test_confirmation  # regression test (no API key needed)
 ```
 

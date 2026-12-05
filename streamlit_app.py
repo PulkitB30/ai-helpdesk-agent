@@ -50,7 +50,9 @@ def ask(text: str) -> None:
 st.title("🛠️ IT Helpdesk Agent")
 for role, text, calls in state.messages:
     with st.chat_message(role):
-        st.markdown(text)
+        # Markdown joins single line breaks into one line; "two spaces + \n" keeps them
+        # (needed for the confirm question: Problem / Category / Shall I create it?)
+        st.markdown(text.replace("\n", "  \n"))
         if calls:
             with st.expander(f"🔧 {len(calls)} tool call(s)"):
                 for name, args in calls:
