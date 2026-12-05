@@ -4,6 +4,8 @@ An IT-helpdesk agent for a small company. Employees ask IT questions in a chat. 
 
 Built in Python with LLM tool calling (Gemini API), RAG (Chroma), SQLite and a Streamlit UI. **27/27 eval cases pass** on the latest run.
 
+![Chat UI: answer from the docs with a citation, then a ticket proposal that waits for the user's yes](docs/screenshot.png)
+
 ## What it does
 
 | Ask | What happens |
