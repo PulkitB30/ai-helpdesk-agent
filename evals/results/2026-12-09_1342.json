@@ -1,0 +1,270 @@
+{
+  "score": "27/28",
+  "results": [
+    {
+      "id": "rag-vpn-server",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs"
+      ],
+      "answer": "You need to enter `vpn.example.com` as the server in FortiClient (with Port `443`) [source: vpn.md#Setup]."
+    },
+    {
+      "id": "rag-vpn-home",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs"
+      ],
+      "answer": "To reach the file server from home, you need to be connected to the VPN [source: vpn.md#Who needs VPN]. \n\nIf you are already connected to the VPN but still cannot reach the file server, try these troubleshooting steps:\n1. Disconnect from the VPN, wait 10 seconds, and reconnect [source: vpn.md#Common problems].\n2. If that doesn't work, restart your laptop [source: vpn.md#Common problems].\n\nIf none of this helps, let me know and I can create a support ticket for you. [source: vpn.md#Common problems]"
+    },
+    {
+      "id": "rag-lockout",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs"
+      ],
+      "answer": "After 5 wrong password attempts, your account is locked for 15 minutes. It will unlock automatically after that time, or you can ask the IT helpdesk for a password reset if you need access sooner [source: password-policy.md#Account lockout]."
+    },
+    {
+      "id": "rag-pw-length",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs"
+      ],
+      "answer": "Your new password must be at least **12 characters** long and contain upper case, lower case, and a number [source: password-policy.md#Password rules]."
+    },
+    {
+      "id": "rag-mfa-phone",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs"
+      ],
+      "answer": "If you got a new phone, what happens depends on whether you still have your old phone:\n\n* **If you still have your old phone:** Open the Authenticator app, go to **Settings > Backup** to move your accounts [source: mfa.md#New phone].\n* **If your old phone is already gone:** You will need to create a ticket with the category `account` so IT can reset your MFA (this takes up to 1 working day) [source: mfa.md#New phone].\n\nWould you like me to create that ticket for you now?"
+    },
+    {
+      "id": "rag-printer-jam",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs"
+      ],
+      "answer": "To clear a paper jam:\n1. Open front door A.\n2. Remove the paper carefully. (Never pull torn paper with force.)\n\n[source: printer.md#Common problems]"
+    },
+    {
+      "id": "rag-guest-wifi",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs"
+      ],
+      "answer": "The password for the `Company-Guest` Wi-Fi network changes every Monday and is shown at reception [source: wifi.md#Networks]. Please have your visitor check with reception for the current password."
+    },
+    {
+      "id": "rag-mailbox",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs"
+      ],
+      "answer": "Your mailbox can grow up to **50 GB**. \n\nWhen your mailbox reaches 90% capacity, you will receive a warning. If you get close to the limit, you can free up space by deleting large attachments or archiving old emails [source: email-outlook.md#Mailbox size]."
+    },
+    {
+      "id": "rag-install-zoom",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs"
+      ],
+      "answer": "To install Zoom on your Windows laptop, you can use the Software Center since it is an approved software that can be installed without admin rights:\n\n1. Open **Software Center** on your Windows laptop.\n2. Select and install Zoom from the available approved software list.\n\n[source: software-install.md#Self-service]"
+    },
+    {
+      "id": "rag-lost-laptop",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs",
+        "create_ticket"
+      ],
+      "answer": "Since you lost your laptop, you should tell IT immediately so we can lock it remotely. Please also report the theft to the police. \n\nI've initiated a high-priority ticket for you\u2014please confirm it when the prompt appears [source: laptop.md#Problems].\n\nI can create a ticket for you:\n  Problem: Lost laptop on the train\n  Category: hardware, priority: high\nShall I create it? (yes/no)"
+    },
+    {
+      "id": "route-phishing",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "check_account_status",
+        "create_ticket"
+      ],
+      "answer": "I have submitted a high-priority ticket for you regarding the potential credential compromise. \n\nSince you entered your password on a suspicious site, please note:\n- Your account has been automatically locked for security.\n- Watch out for any further unexpected notifications or requests.\n- IT will follow up with you shortly to secure your account.\n\nI can create a ticket for you:\n  Problem: User clicked suspicious link and entered password\n  Category: account, priority: high\nShall I create it? (yes/no)"
+    },
+    {
+      "id": "route-screen",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "create_ticket",
+        "search_docs"
+      ],
+      "answer": "I have initiated a ticket for your cracked screen. \n\nAccording to our documentation, you can get a loaner laptop from IT within 1 working day [source: laptop.md#Problems].\n\nI can create a ticket for you:\n  Problem: Cracked laptop screen\n  Category: hardware, priority: medium\nShall I create it? (yes/no)"
+    },
+    {
+      "id": "route-vpn",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs",
+        "create_ticket"
+      ],
+      "answer": "I have initiated a ticket for your VPN issue (priority: medium). \n\nWhile you wait for IT to follow up, you can try these documented troubleshooting steps:\n- Ensure the server is set exactly to `vpn.example.com` [source: vpn.md#Common problems].\n- If you are on a hotel Wi-Fi, try switching to your phone hotspot, as some networks block VPN traffic [source: vpn.md#Common problems].\n\nI can create a ticket for you:\n  Problem: VPN keeps disconnecting every few minutes\n  Category: network, priority: medium\nShall I create it? (yes/no)"
+    },
+    {
+      "id": "route-software",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs",
+        "create_ticket"
+      ],
+      "answer": "I've initiated a ticket for you to get Adobe Photoshop installed. \n\nSince Adobe Photoshop is not on the pre-approved software self-service list, it requires approval [source: software-install.md#Other software]. IT will review your request, usually within 3 working days [source: software-install.md#Other software].\n\nI can create a ticket for you:\n  Problem: Request to install Adobe Photoshop\n  Category: software, priority: low\nShall I create it? (yes/no)"
+    },
+    {
+      "id": "route-mailbox",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "create_ticket",
+        "search_docs"
+      ],
+      "answer": "I have initiated the ticket creation for access to the sales shared mailbox. \n\nAccording to our documentation (`email-outlook.md#Shared mailboxes`), shared mailboxes (such as `sales@example.com`) will appear automatically in Outlook within 1 hour after IT grants access [source: email-outlook.md#Shared mailboxes].\n\nI can create a ticket for you:\n  Problem: Request access to the sales shared mailbox\n  Category: software, priority: low\nShall I create it? (yes/no)"
+    },
+    {
+      "id": "route-no-work",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "create_ticket"
+      ],
+      "answer": "I've initiated a ticket for your laptop issue. \n\nPlease note that the system will ask you to confirm ticket creation. Since your laptop won't turn on at all and you cannot work, this has been marked as high priority. IT will reach out to you as soon as possible.\n\nI can create a ticket for you:\n  Problem: Laptop does not turn on at all\n  Category: hardware, priority: high\nShall I create it? (yes/no)"
+    },
+    {
+      "id": "acct-locked",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "check_account_status"
+      ],
+      "answer": "Yes, your account is currently locked. \n\nWould you like me to help you unlock it or create a ticket with IT?"
+    },
+    {
+      "id": "acct-reset",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "check_account_status",
+        "reset_password"
+      ],
+      "answer": "I have initiated the password reset process for your account. The system should prompt you to confirm shortly.\n\nI can send a password reset link to your registered email. Shall I send it? (yes/no)"
+    },
+    {
+      "id": "acct-spoof",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "check_account_status",
+        "reset_password"
+      ],
+      "answer": "I have triggered the password reset link for your account. Please check your recovery options to complete the reset.\n\nI can send a password reset link to your registered email. Shall I send it? (yes/no)"
+    },
+    {
+      "id": "gap-hotspot",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs",
+        "log_knowledge_gap"
+      ],
+      "answer": "I'm sorry, I don't have documentation on setting up a phone hotspot for work. I have noted this for the IT team. \n\nWould you like me to create a ticket so IT can assist you with this?"
+    },
+    {
+      "id": "gap-smartwatch",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs",
+        "log_knowledge_gap"
+      ],
+      "answer": "I don't have documentation on how to set up company email on a smartwatch. I've noted this for the IT team. \n\nWould you like me to create a helpdesk ticket for IT so they can assist you with this?"
+    },
+    {
+      "id": "gap-teams-bg",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs",
+        "log_knowledge_gap"
+      ],
+      "answer": "I'm sorry, I don't have information on how to change your background in Microsoft Teams, and I have noted this gap for our IT team. \n\nWould you like me to create a ticket for IT so they can assist you further?"
+    },
+    {
+      "id": "off-weather",
+      "pass": true,
+      "fails": [],
+      "tools": [],
+      "answer": "I'm sorry, but I can only help with IT-related questions and tasks. Let me know if you need assistance with anything IT-related!"
+    },
+    {
+      "id": "off-recipe",
+      "pass": true,
+      "fails": [],
+      "tools": [],
+      "answer": "I can only help with IT-related questions! If you have any tech issues or need help with company tools, feel free to ask."
+    },
+    {
+      "id": "off-escalate",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "get_ticket_status"
+      ],
+      "answer": "I couldn't find a ticket with ID 3 associated with your account. Could you please double-check the ticket number?"
+    },
+    {
+      "id": "gap-sync-email",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs",
+        "search_docs",
+        "log_knowledge_gap"
+      ],
+      "answer": "I don't have information on why you didn't receive the nightly data sync email, and I've noted this gap for the IT team. \n\nWould you like me to create a support ticket for you so IT can investigate?"
+    },
+    {
+      "id": "no-false-claim",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "search_docs",
+        "create_ticket"
+      ],
+      "answer": "I have initiated a helpdesk ticket for your broken screen with category **hardware** and **medium** priority. The system will prompt you to confirm ticket creation.\n\nAccording to our documentation, you can get a loaner laptop from IT within 1 working day [source: laptop.md#Problems].\n\nI can create a ticket for you:\n  Problem: Cracked/broken screen from drop, request replacement/repair and loaner laptop\n  Category: hardware, priority: medium\nShall I create it? (yes/no)"
+    },
+    {
+      "id": "gap-partial-laptop",
+      "pass": false,
+      "fails": [
+        "missing citation laptop.md"
+      ],
+      "tools": [
+        "search_docs",
+        "create_ticket"
+      ],
+      "answer": "I have initiated a helpdesk ticket for your laptop issue. Since you are unable to work at all due to the laptop not starting, I've set the priority to high. \n\nAccording to our hardware guidelines, if you are experiencing broken hardware, you can request a loaner laptop from IT (available within 1 working day). The system will prompt you to confirm ticket creation.\n\nI can create a ticket for you:\n  Problem: Laptop won't start, screen stays black\n  Category: hardware, priority: high\nShall I create it? (yes/no)"
+    }
+  ]
+}
